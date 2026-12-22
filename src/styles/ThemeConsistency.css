@@ -306,3 +306,335 @@ html[data-theme="light"] #root {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ==========================================================================
+   Home-inspired visual system for every route except the homepage.
+   Keep the page content and interactions intact while sharing the same
+   blue / violet / pink gradients, soft ambient background and glass surfaces.
+   ========================================================================== */
+
+:root {
+  --home-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 58%, #ec4899 100%);
+  --home-glass-border: rgba(59, 130, 246, 0.16);
+  --home-glass-light: rgba(255, 255, 255, 0.78);
+  --home-glass-dark: rgba(17, 17, 17, 0.78);
+  --home-glass-shadow: 0 20px 40px rgba(15, 23, 42, 0.09);
+}
+
+html[data-theme="dark"] {
+  --home-glass-border: rgba(59, 130, 246, 0.24);
+  --home-glass-shadow: 0 20px 40px rgba(0, 0, 0, 0.38);
+}
+
+/* Give every route the same canvas and the same top offset as Home. */
+.about-section,
+.projects-container,
+.skills-page-wrapper,
+.skills-container,
+.contact-page-wrapper,
+.contact-container {
+  position: relative;
+  isolation: isolate;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.about-section.theme-light,
+.about-section[data-theme="light"],
+.projects-container.theme-light,
+.projects-container[data-theme="light"],
+.skills-page-light,
+.skills-container.theme-light,
+.skills-container[data-theme="light"],
+.contact-page-light,
+.contact-container.theme-light,
+.contact-container[data-theme="light"] {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
+}
+
+.about-section.theme-dark,
+.about-section[data-theme="dark"],
+.projects-container.theme-dark,
+.projects-container[data-theme="dark"],
+.skills-page-dark,
+.skills-container.theme-dark,
+.skills-container[data-theme="dark"],
+.contact-page-dark,
+.contact-container.theme-dark,
+.contact-container[data-theme="dark"] {
+  background: linear-gradient(135deg, #0a0a0a 0%, #111111 50%, #1a1a1a 100%);
+}
+
+.about-section {
+  padding-top: 88px;
+}
+
+.projects-container {
+  padding-top: 80px;
+  margin-top: 0;
+}
+
+.skills-container {
+  padding-top: 80px;
+}
+
+.contact-container {
+  padding-top: 90px;
+}
+
+/* Subtle ambient light similar to the animated home-page background. */
+.about-section::before,
+.projects-container::before,
+.skills-container::before,
+.contact-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 86% 12%, rgba(124, 58, 237, 0.12), transparent 34rem),
+    radial-gradient(ellipse at 12% 72%, rgba(59, 130, 246, 0.11), transparent 32rem);
+}
+
+.theme-dark.about-section::before,
+.projects-container.theme-dark::before,
+.skills-container.theme-dark::before,
+.contact-container.theme-dark::before {
+  background:
+    radial-gradient(ellipse at 86% 12%, rgba(124, 58, 237, 0.20), transparent 34rem),
+    radial-gradient(ellipse at 12% 72%, rgba(59, 130, 246, 0.18), transparent 32rem);
+}
+
+/* Shared page-heading hierarchy. */
+.projects-header h1,
+.skills-header h1,
+.contact-header h1 {
+  font-size: clamp(2.55rem, 5vw, 3.65rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.projects-header h1 span,
+.skills-header h1 span {
+  background: var(--home-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.projects-header p,
+.skills-header p,
+.contact-header p {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.75;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--theme-muted);
+}
+
+.contact-header h1 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 1rem;
+}
+
+.contact-header h1::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 76px;
+  height: 4px;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  background: var(--home-gradient);
+}
+
+/* Glass cards echo the homepage feature cards and terminal panel. */
+.about-section .story-card,
+.about-section .skill-category,
+.about-section .timeline-content,
+.about-section .floating-code-card,
+.projects-container .project-card,
+.skills-container .skill-category,
+.skills-container .additional-info,
+.skills-container .info-item,
+.contact-content.contact-content-light,
+.contact-content.contact-content-dark,
+.contact-form {
+  border: 1px solid var(--home-glass-border);
+  border-radius: 1.35rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--home-glass-shadow);
+}
+
+.about-section .story-card,
+.about-section .skill-category,
+.about-section .timeline-content,
+.about-section .floating-code-card,
+.projects-container .project-card.project-card-light,
+.skills-container .skill-category.skill-category-light,
+.skills-container .additional-info.additional-info-light,
+.skills-container .info-item,
+.contact-content.contact-content-light {
+  background: var(--home-glass-light);
+}
+
+.about-section.theme-dark .story-card,
+.about-section.theme-dark .skill-category,
+.about-section.theme-dark .timeline-content,
+.about-section.theme-dark .floating-code-card,
+.projects-container.theme-dark .project-card.project-card-dark,
+.skills-container.theme-dark .skill-category.skill-category-dark,
+.skills-container.theme-dark .additional-info.additional-info-dark,
+.skills-container.theme-dark .info-item,
+.contact-content.contact-content-dark {
+  background: var(--home-glass-dark);
+}
+
+/* The project imagery remains prominent; the body of each card matches Home. */
+.projects-container .project-card {
+  overflow: hidden;
+  border-radius: 1.5rem;
+  transition: transform 280ms ease, box-shadow 280ms ease, border-color 280ms ease;
+}
+
+.projects-container .project-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(59, 130, 246, 0.42);
+  box-shadow: 0 24px 48px rgba(59, 130, 246, 0.16);
+}
+
+.projects-container .project-content {
+  padding: 1.5rem;
+}
+
+.projects-container .project-tags .tag,
+.about-section .skill-tag {
+  border: 1px solid rgba(59, 130, 246, 0.16);
+  border-radius: 0.8rem;
+  background: rgba(59, 130, 246, 0.08);
+  color: var(--theme-text);
+}
+
+/* Skill rows, filters and secondary controls share the same soft treatment. */
+.skills-container .skill-item,
+.projects-container .filter-button,
+.about-section .about-secondary-link {
+  border: 1px solid var(--home-glass-border);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.58);
+  color: var(--theme-text);
+  backdrop-filter: blur(12px);
+}
+
+html[data-theme="dark"] .skills-container .skill-item,
+html[data-theme="dark"] .projects-container .filter-button,
+html[data-theme="dark"] .about-section .about-secondary-link {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--theme-text);
+}
+
+.projects-container .filter-button.active {
+  background: var(--home-gradient);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* Contact: one cohesive glass panel with a form integrated into the layout. */
+.contact-content.contact-content-light,
+.contact-content.contact-content-dark {
+  border-radius: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.contact-form,
+.contact-content.contact-content-dark .contact-form {
+  background: rgba(255, 255, 255, 0.46);
+  border: 1px solid var(--home-glass-border);
+  border-radius: 1.25rem;
+  box-shadow: none;
+}
+
+.contact-content.contact-content-dark .contact-form {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.contact-content .form-group input,
+.contact-content .form-group textarea {
+  border-radius: 0.9rem;
+  border-color: var(--home-glass-border);
+}
+
+.submit-btn,
+.about-primary-link,
+.primary-button {
+  background: var(--home-gradient);
+  border-radius: 0.9rem;
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.28);
+}
+
+.contact-container .contact-icon,
+.skills-page-wrapper .info-icon,
+.about-section .quick-fact-icon {
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(124, 58, 237, 0.14));
+  color: #3b82f6;
+}
+
+/* Keep spacing and controls comfortable on smaller screens. */
+@media (max-width: 768px) {
+  .about-section {
+    padding-top: 78px;
+  }
+
+  .projects-container,
+  .skills-container {
+    padding-top: 76px;
+  }
+
+  .contact-container {
+    padding: 82px 1rem 3rem;
+  }
+
+  .projects-header,
+  .skills-header,
+  .contact-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .projects-container .projects-grid,
+  .skills-container .skills-grid {
+    gap: 1.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-container .project-card {
+    transition: none;
+  }
+}
+
+
+/* About uses the same skills-card component, but not the standalone Skills page
+   canvas. Reset the page-level container styles for this nested section. */
+.about-section .skills-container {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+}
+
+.about-section .about-hero h1 {
+  font-size: clamp(2.6rem, 4.5vw, 3.6rem);
+}
+
+.about-section .skills-grid {
+  margin-bottom: 0;
+}
