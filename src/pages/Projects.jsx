@@ -8,7 +8,6 @@ import {
   FiGlobe,
   FiMessageSquare,
 } from "react-icons/fi";
-// eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "../hooks/useTheme";
 import "../styles/Projects.css";

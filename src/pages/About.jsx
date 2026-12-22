@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import {
   FaCode,
   FaServer,
@@ -202,12 +203,12 @@ const About = () => {
             </p>
 
             <div className="about-hero-actions">
-              <a className="about-primary-link" href="/projects">
+              <Link className="about-primary-link" to="/projects">
                 Explore my work <FaArrowRight aria-hidden="true" />
-              </a>
-              <a className="about-secondary-link" href="/contact">
+              </Link>
+              <Link className="about-secondary-link" to="/contact">
                 Let’s connect
-              </a>
+              </Link>
             </div>
 
             <div className="about-quick-facts">
@@ -351,9 +352,9 @@ const About = () => {
             <h2>Let’s build something <span className="gradient-text">meaningful.</span></h2>
             <p>I’m always open to discussing web projects, collaboration, and new ideas.</p>
           </div>
-          <a className="about-primary-link" href="/contact">
+          <Link className="about-primary-link" to="/contact">
             Contact me <FaArrowRight aria-hidden="true" />
-          </a>
+          </Link>
         </motion.footer>
       </div>
     </motion.section>

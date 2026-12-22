@@ -1,5 +1,6 @@
 import React from "react";
-import { FiGithub, FiLinkedin, FiMail, FiHeart } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import { FiGithub, FiMail, FiHeart } from "react-icons/fi";
 import { useTheme } from "../../hooks/useTheme";
 import "../../styles/Footer.css";
 
@@ -25,29 +26,29 @@ const Footer = () => {
           <h4 className="footer-title">Quick Links</h4>
           <ul className="footer-links">
             <li>
-              <a href="/" className="footer-link">
+              <Link to="/" className="footer-link">
                 Home
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/about" className="footer-link">
+              <Link to="/about" className="footer-link">
                 About
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/projects" className="footer-link">
+              <Link to="/projects" className="footer-link">
                 Projects
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/skills" className="footer-link">
+              <Link to="/skills" className="footer-link">
                 Skills
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/contact" className="footer-link">
+              <Link to="/contact" className="footer-link">
                 Contact
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
