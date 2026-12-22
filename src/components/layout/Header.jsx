@@ -153,7 +153,7 @@ const GitHubLink = ({ variant = "desktop", onActivate }) => {
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
 
   // Close mobile menu when clicking outside
   useEffect(() => {

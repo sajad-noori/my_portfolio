@@ -1,9 +1,10 @@
 import React, { useState } from "react";
-// eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
 import { FiMail, FiMapPin, FiPhone, FiSend } from "react-icons/fi";
 import { useTheme } from "../hooks/useTheme";
 import "../styles/Contact.css";
+
+const CONTACT_EMAIL = "sajadnooribayany@gmail.com";
 
 const Contact = () => {
   const { theme } = useTheme();
@@ -13,7 +14,6 @@ const Contact = () => {
     message: "",
   });
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
 
   const handleChange = (e) => {
@@ -24,35 +24,17 @@ const Contact = () => {
     }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
 
-    try {
-      // Simulate form submission
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      console.log("Form submitted:", formData);
+    const subject = encodeURIComponent(`Portfolio inquiry from ${formData.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    );
 
-      // Show success message
-      setSubmitStatus("success");
-
-      // Reset form
-      setFormData({
-        name: "",
-        email: "",
-        message: "",
-      });
-
-      // Reset status after 5 seconds
-      setTimeout(() => setSubmitStatus(null), 5000);
-    } catch (error) {
-      console.error("Error submitting form:", error);
-      setSubmitStatus("error");
-      // Reset status after 5 seconds
-      setTimeout(() => setSubmitStatus(null), 5000);
-    } finally {
-      setIsSubmitting(false);
-    }
+    // This opens the visitor's configured email app; the visitor must send it there.
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    setSubmitStatus("email-client");
   };
 
   // Animation variants
@@ -157,38 +139,21 @@ const Contact = () => {
             </motion.div>
 
             <motion.div variants={item}>
-              <button
-                type="submit"
-                className="submit-btn"
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? (
-                  "Sending..."
-                ) : (
-                  <>
-                    <FiSend style={{ marginRight: "8px" }} />
-                    Send Message
-                  </>
-                )}
+              <button type="submit" className="submit-btn">
+                <FiSend style={{ marginRight: "8px" }} />
+                Send Message
               </button>
 
-              {submitStatus === "success" && (
+              {submitStatus === "email-client" && (
                 <motion.div
-                  className="status-message success"
+                  className="status-message info"
+                  role="status"
+                  aria-live="polite"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                 >
-                  Message sent successfully! I'll get back to you soon.
-                </motion.div>
-              )}
-
-              {submitStatus === "error" && (
-                <motion.div
-                  className="status-message error"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                >
-                  Oops! Something went wrong. Please try again later.
+                  Your email app should open with this message. Review it and press
+                  Send there to complete delivery.
                 </motion.div>
               )}
             </motion.div>
@@ -206,8 +171,8 @@ const Contact = () => {
               </div>
               <div className="contact-details">
                 <h3>Email Me</h3>
-                <a href="mailto:sajadnooribaynay@gmail.com">
-                  sajadnooribayany@gmail.com
+                <a href={`mailto:${CONTACT_EMAIL}`}>
+                  {CONTACT_EMAIL}
                 </a>
               </div>
             </div>
@@ -218,7 +183,7 @@ const Contact = () => {
               </div>
               <div className="contact-details">
                 <h3>Call Me</h3>
-                <a href="tel:+1234567890">+93 (77) 855-896-8</a>
+                <a href="tel:+93778558968">+93 (77) 855-896-8</a>
               </div>
             </div>
 

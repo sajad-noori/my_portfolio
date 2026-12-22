@@ -241,6 +241,18 @@
   transition: all 0.3s ease;
 }
 
+.status-message.info {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.contact-content.contact-content-dark .status-message.info {
+  background: rgba(59, 130, 246, 0.12);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.24);
+}
+
 .status-message.success {
   background: #dcfce7;
   color: #166534;
